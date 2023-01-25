@@ -1,5 +1,5 @@
 ## ✍자바스크립트 기초
-<details open>
+<details>
 <summary>자바스크립트 사용방법</summary>
 
 1. [인라인](
@@ -11,7 +11,7 @@
 </details>
 
 
-<details open>
+<details>
 <summary>자바스크립트 연산자</summary>
 
 1. [할당연산자](
@@ -29,7 +29,7 @@
 </details>
 
 
-<details open>
+<details>
 <summary>자바스크립트 제어문</summary>
 
 1. [조건문](

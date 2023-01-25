@@ -10,8 +10,8 @@
 
 ### 내부
 
-head나 body에 script라는 태그 안에 실행할 자바스크립트 코드를 작성함
-그런데, head안에 스크립트를 작성히 브라우저가 body의 html코드를 읽기전에 스크립트 실행
+head나 body에 script라는 태그 안에 실행할 자바스크립트 코드를 작성함<br>
+그런데, head안에 스크립트를 작성하면 브라우저가 body의 html코드를 읽기전에 스크립트 실행
 
 ```html
 <!DOCTYPE html>
@@ -571,7 +571,7 @@ null &&  1 &&  undefined;
 >결과 <br>
 >![결과이미지](images/result30.png)
 
-* 자바스크립트의 경우엔, case에 정수형값 외 문자 및 boolean 값이 올 수 있다.
+* 자바스크립트의 한정 switch에는 case에 정수형값 외 문자 및 boolean 값이 올 수 있다.
 ```javascript
    
    let time  = '11:47:40';
@@ -582,10 +582,21 @@ null &&  1 &&  undefined;
         case false: document.write('오전입니다');break;
         default: document.write('시간산출불가');
    }
-
+   
+   let mon = '3월';
+   let months= 'january february march'.split(' ');
+   
+   switch (mon){
+       case '1월': console.log(months[0]);break;
+       case '2월': console.log(months[1]);break;
+       case '3월': console.log(months[2]);break;
+       default: console.log('값 없음');
+   }
+   
 ```
 >결과 <br>
 >![결과이미지](images/result31.png)
+>![결과이미지](images/result32.png)
 
 
 ### 조건식의 조건
