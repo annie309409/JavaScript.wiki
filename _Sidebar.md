@@ -34,10 +34,13 @@
 
 1. [조건문](
    https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#조건문)
-   1. [if](
+   1. [코드블록](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#코드블록)
+   2. [If](
       https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#if)
-   2. [if~else](
-      https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#else)
-2.
+   3. [switch](
+      https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#switch)
+   4. [조건식의 조건](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#조건식의-조건)
+2. [중첩조건문](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#중첩조건문)
+3. [다중조건문](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#다중조건문)
 </details>
 
