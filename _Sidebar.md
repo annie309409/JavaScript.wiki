@@ -1,7 +1,6 @@
-# ✍자바스크립트 기초
-
-<details>
-<summary> 👀 자바스크립트 사용방법</summary>
+## ✍자바스크립트 기초
+<details open>
+<summary>자바스크립트 사용방법</summary>
 
 1. [인라인](
    https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#인라인)
@@ -12,7 +11,7 @@
 </details>
 
 
-* <details>
+<details open>
 <summary>자바스크립트 연산자</summary>
 
 1. [할당연산자](
@@ -30,7 +29,7 @@
 </details>
 
 
-<details>
+<details open>
 <summary>자바스크립트 제어문</summary>
 
 1. [조건문](
@@ -41,5 +40,4 @@
       https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#else)
 2.
 </details>
-
 
