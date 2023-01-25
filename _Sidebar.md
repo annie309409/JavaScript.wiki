@@ -40,7 +40,13 @@
    3. [switch](
       https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#switch)
    4. [조건식의 조건](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#조건식의-조건)
-2. [중첩조건문](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#중첩조건문)
-3. [다중조건문](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#다중조건문)
+   5. [중첩조건문](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#중첩조건문)
+   6. [다중조건문](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#다중조건문)
+
+2. [반복문](
+   https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#반복문)
+   1. [for](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#for)
+
 </details>
 
+## ⚙ 자바스크립트 알고리즘

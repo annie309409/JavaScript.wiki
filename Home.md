@@ -1,10 +1,2 @@
-<link href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.1.0/github-markdown.css" rel="stylesheet">
-
-<style>
-    h1{
-        color: orange;
-    }
-</style>
-
-# 테스트해봄ㅋㅋ
-## 테스트
+# [자바스크립트 기초](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic)
+# [자바스크립트 알고리즘](https://github.com/annie309409/JavaScript/wiki/algorithm)

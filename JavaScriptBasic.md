@@ -479,6 +479,7 @@ null &&  1 &&  undefined;
 >![결과이미지](images/result19.png)
 
 # 자바스크립트 제어문
+
 ## 조건문
 * 특정 조건에 대한 만족여부에따라 실행할코드를 결정하는기능
 * 크게 if와 switch 문이 있음
@@ -612,7 +613,7 @@ let bTest = true;
 >![결과이미지](images/result29.png)
 
 
-## 중첩조건문
+### 중첩조건문
 * if나 else안에 또다른 if나 else를 추가하는것
 * 단점: 가독성이 떨어지므로 코드의 사용 자제
 ```javascript
@@ -642,7 +643,7 @@ let bTest = true;
 >결과 <br>
 >![결과이미지](images/result26.png)
 
-## 다중조건문
+### 다중조건문
 * 다중조건에 대한 만족여부에 따라 if ~ else if ~ else 형식으로 사용.
 ```javascript
 // 평균점수에 따라서 수우미양가 결과를 출력하는 학점 계산기
@@ -661,4 +662,25 @@ let bTest = true;
 >결과 <br>
 >![결과이미지](images/result27.png)
 
+
+## 반복문
+* 조건을 만족하는동안 코드를 반복적으로 수행하는 문장
+* js에서는 기본적으로 for, while, do~while이 지원됨
+* 그 외 , for-loopm for-in 과 ES6에서 추가된 for-of가 있음
+
+### for
+* 조건식이 참일 동안 코드블록을 반복적으로 실행
+```javascript
+    for(초기식; 판별식; 증감식){
+        반복구문
+    }
+```
+```javascript
+    // 1~10까지 정수 출력
+    for(let i= 0; i<=10; i++){
+        console.log(i);
+    }
+```
+>결과 <br>
+>![결과이미지](images/result33.png)
 
