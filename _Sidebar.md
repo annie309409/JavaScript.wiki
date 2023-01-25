@@ -1,4 +1,11 @@
 
+<style>
+.Box-body .wiki-custom-sidebar .markdown-body .wiki-writable{
+   position: fixed;
+   left: 20%;
+}
+</style>
+
 
 <details>
 <summary>자바스크립트 기초</summary>
