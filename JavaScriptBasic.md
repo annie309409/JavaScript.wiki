@@ -599,6 +599,22 @@ null &&  1 &&  undefined;
 >결과 <br>
 >![결과이미지](images/result30.png)
 
+* 자바스크립트의 경우엔, case에 정수형값 외 문자 및 boolean 값이 올 수 있다.
+```javascript
+   
+   let time  = '11:47:40';
+   let hour = parseInt(time.slice(0,2)) >= 12;
+   
+   switch (hour){
+        case true: document.write('오후입니다'); break;
+        case false: document.write('오전입니다');break;
+        default: document.write('시간산출불가');
+   }
+
+```
+>결과 <br>
+>![결과이미지](images/result31.png)
+
 
 ### 조건식의 조건
 * false, 0 , undifined, null, NaN, 빈문자열등은 조건식에서 거짓으로 취급한다.
