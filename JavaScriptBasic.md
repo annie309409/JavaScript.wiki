@@ -321,7 +321,7 @@ Boolean(tf);
    let n = 3;
    let total = m+n;
 ```
-> 결과
+> 결과 <br>
 > ![결과이미지](images/result12.png)
 
 #### 산술 연산자
