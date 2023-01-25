@@ -9,12 +9,7 @@
 		padding: 45px;
         color: orange;
 	}
-
-	@media (max-width: 767px) {
-		.markdown-body {
-			padding: 15px;
-		}
-	}
 </style>
 
 # 테스트해봄ㅋㅋ
+## 테스트
