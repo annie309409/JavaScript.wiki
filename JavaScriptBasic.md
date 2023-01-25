@@ -568,6 +568,38 @@ null &&  1 &&  undefined;
 >![결과이미지](images/result24.png)
 
 
+### switch
+* if문을 가독성있게 작성한 조건문 
+* switch문의 
+* 단, 표현식의 평가값과 일치하는 case문이 실행되더라도 break문이 없으면, switch문이 중단되지 않고 나머지 case문을 실행하게됨 - full through
+
+```javascript
+   switch (조건식){
+   case  값1: 실행내용; break;
+   case  값2: 실행내용; break;
+   case  값3: 실행내용; break;
+   case  값4: 실행내용; break;
+            ⋮
+   default : 기본실행내용;
+}
+
+```
+```javascript
+   let num =5; 
+   result = '';
+   
+   switch (num%2){
+       case 0 : result = '짝수입니다.'; break;
+       case 1 : result = '홀수입니다.';break;
+       default : result = '숫자가 아닙니다.';
+   }
+   
+   console.log(result);
+```
+>결과 <br>
+>![결과이미지](images/result30.png)
+
+
 ### 조건식의 조건
 * false, 0 , undifined, null, NaN, 빈문자열등은 조건식에서 거짓으로 취급한다.
 ```javascript
@@ -629,3 +661,5 @@ let bTest = true;
 ```
 >결과 <br>
 >![결과이미지](images/result27.png)
+
+
