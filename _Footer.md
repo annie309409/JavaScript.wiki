@@ -1,3 +1,1 @@
-this is git wiki test!
-[[/images/main03.jpg|리미지]]
-테스트중입니다.
+© 2023. AnniePark(박정아) Co. all rights reserved.
