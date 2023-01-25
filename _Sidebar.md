@@ -1,5 +1,4 @@
-<details open>
-<summary>자바스크립트 기초 📂</summary>
+# 자바스크립트 기초
 
 <details>
 <summary> 👀 자바스크립트 사용방법</summary>
@@ -43,7 +42,4 @@
 2.
 </details>
 
-
-
-</details>
 
