@@ -1,17 +1,8 @@
-
-<style>
-.Box-body .wiki-custom-sidebar .markdown-body .wiki-writable{
-   position: fixed;
-   left: 20%;
-}
-</style>
-
-
 <details>
-<summary>자바스크립트 기초</summary>
+<summary>자바스크립트 기초 📂</summary>
 
 <details open>
-<summary>자바스크립트 사용방법</summary>
+<summary> 👀 자바스크립트 사용방법</summary>
 
 1. [인라인](
    https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#인라인)
