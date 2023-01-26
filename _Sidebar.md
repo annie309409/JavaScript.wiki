@@ -1,13 +1,13 @@
 ## ✍자바스크립트 기초
 <details>
-<summary>자바스크립트 사용방법</summary>
+<summary> [자바스크립트 사용방법](https://github.com/annie309409/JavaScript/wiki/How-to-use-JS)</summary>
 
 1. [인라인](
-   https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#인라인)
+   https://github.com/annie309409/JavaScript/wiki/How-to-use-JS#인라인)
 2. [내부](
-   https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#내부)
+   https://github.com/annie309409/JavaScript/wiki/How-to-use-JS#내부)
 3. [외부](
-   https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#외부)
+   https://github.com/annie309409/JavaScript/wiki/How-to-use-JS#외부)
 </details>
 
 <details>
