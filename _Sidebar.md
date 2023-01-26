@@ -53,6 +53,5 @@
 <details>
 <summary> 자연수의 연산</summary>
 
-1. [가우스의 법칙](
-   https://github.com/annie309409/JavaScript/wiki/algorithm#Gauss' Law)
+1. [가우스의 법칙](https://github.com/annie309409/JavaScript/wiki/algorithm#Gauss)
 </details>
