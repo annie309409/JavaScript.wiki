@@ -33,12 +33,12 @@
 1. [배열](
    https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#배열(Array))
    1. [엘리먼트 출력](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#엘리먼트출력)
-      1.[for](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#엘리먼트출력-for)
-      2.[forEach](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#엘리먼트출력-forEach)
+      1. [for](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#엘리먼트출력-for)
+      2. [forEach](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#엘리먼트출력-forEach)
    2. [엘리먼트 추가](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#엘리먼트추가)
       1. [push](https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#엘리먼트추가-push)
 2. [객체](
-   https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#객체(Object)
+   https://github.com/annie309409/JavaScript/wiki/JavaScriptBasic#객체(Object))
 </details>
 
 
