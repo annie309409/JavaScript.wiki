@@ -60,7 +60,6 @@ head나 body에 script라는 태그 안에 실행할 자바스크립트 코드�
 console.log("helo world!!");
 ```
 
-
 # 자바스크립트 자료형
 ## 변수와 상수
 ### 변수(variable)
@@ -155,7 +154,6 @@ j=121322456465456465487879874456456456454564654646465464646545555555555555555555
 > 결과 <br>
 > ![결과이미지](images/infinite3.png)
 
-
 ## 문자
 > 단일문자나 단일문자가 어려개모인 문자열을 다룰때 사용
 > 문자열을 정의할때는 ' '," ",\` \` 등을 이용함
@@ -216,26 +214,6 @@ j=121322456465456465487879874456456456454564654646465464646545555555555555555555
 ```
 >결과 <br>
 >![결과이미지](images/result6.png)
-
-## 객체형(Object)
-변수 하나에 여러 종류의 데이터를 담을 수 있다.
-> 예시 ) 이름, 국어, 영어, 수학에 대하여 이름, 총점, 평균 계산 후 출력
-```javascript
-   let info = {
-      name: '둘리',
-      math: 90,
-      kor: 20,
-      eng: 50,
-      totlPnt: function(){document.write(`총점: ${this.math+this.kor+this.eng} <br>`)},
-      avgs:function(){ return (this.math+this.kor+this.eng)/3 ;}
-    }
-
-   document.write(`이름: ${info.name} <br>`);
-   info.totlPnt();
-   document.write(`평균: ${~~info.avgs()} <br>`);
-```
->결과 <br>
->![결과이미지](images/result7.png)
 
 
 ## 변수의 자료형
@@ -298,6 +276,73 @@ Boolean(tf);
 >결과 <br>
 >![결과이미지](images/result21.png)
 
+# 자바스크립트 자료구조
+* 데이터를 구조적으로 표현하는 방식과 이를 구현하는데 필요한 알고리즘을 논하는이론
+* 즉, 데이터를 효율적으로 다룰 수 있게 도와주는 데이터 보관방법과 데이터관련 연산집합체
+## 배열(Array)
+* 동일한 자료형의 자료를 여러개 저장하기 위한 순차 자료구조
+* 데이터의 입력순서를 기준으로 인덱스 번호가 있음(0부터 시작) 
+```javascript
+let dooli = ['둘리','또치','고길동','마이콜','희동이'];
+dooli[3];
+```
+>결과 <br>
+>![결과이미지](images/result42.png)
+
+### 엘리먼트출력
+#### 엘리먼트출력-for
+* 배열의 각 엘리먼트를 출력하기위해 반복문 사용
+```javascript
+let dooli = ['둘리','또치','고길동','마이콜','희동이'];
+for(let i = 0; i<dooli.length; i++){
+    console.log(dooli[i]);
+}
+```
+>결과 <br>
+>![결과이미지](images/result41.png)
+
+### 엘리먼트추가
+#### 엘리먼트추가-push
+* 빈 배열을 생성한 후 엘리먼트를 추가한다.
+```javascript
+    let arr =[];
+    for(let i = 0; i<=5; i++){
+        arr.push('희동이 동생'+(i+1));
+    }
+```
+>결과 <br>
+>![결과이미지](images/result43.png)
+
+### 기타-배열인식
+* 문자열은 배열처럼 index값으로 하나씩 찾아낼 수 있다.
+```javascript
+    let onul = '오늘은 짜장면 먹는날.'
+    onul[0]+onul[1];
+```
+>결과 <br>
+>![결과이미지](images/result44.png)
+
+
+
+## 객체(Object)
+변수 하나에 여러 종류의 데이터를 담을 수 있다.
+> 예시 ) 이름, 국어, 영어, 수학에 대하여 이름, 총점, 평균 계산 후 출력
+```javascript
+   let info = {
+      name: '둘리',
+      math: 90,
+      kor: 20,
+      eng: 50,
+      totlPnt: function(){document.write(`총점: ${this.math+this.kor+this.eng} <br>`)},
+      avgs:function(){ return (this.math+this.kor+this.eng)/3 ;}
+    }
+
+   document.write(`이름: ${info.name} <br>`);
+   info.totlPnt();
+   document.write(`평균: ${~~info.avgs()} <br>`);
+```
+>결과 <br>
+>![결과이미지](images/result7.png)
 
 
 # 자바스크립트 연산자
@@ -311,7 +356,7 @@ Boolean(tf);
     Date(); //함수 표현식
 ```
 
-### 연산자
+## 연산자
 하나이상의 표현식을 대상으로 산술,할당,비교,논리,타입 연상을 수행해서 하나의 값을만다는 기호
 
 #### 할당연산자
@@ -684,3 +729,80 @@ let bTest = true;
 >결과 <br>
 >![결과이미지](images/result33.png)
 
+#### 무한반복(Infinite Loop)
+* 반복문의 조건이 지속적으로 참이 성립될때 (== 참 거짓 판별 기준이 없을때) 발생한다.
+
+```javascript
+    for(;;){
+        내용 무한반복 실행
+    }   
+```
+>결과 <br>
+>![결과이미지](images/result36.png)
++ 무한반복은 CPU 사용을 급상승하게 만드므로 조심해야할 필요가 있음
+
+#### 중첩반복문
++ 2개 이상의 for문을 겹쳐 사용하는 방법문으로, 복잡한 작업을 반복실행할때 유용하다.
+```javascript
+    //10층  별 피라미드 출력
+    let star = '';
+    for(let i = 0 ; i<=10; i++){
+        for(let j=0 ; j<=i; j++) {
+            star += '*';
+        }
+        star += '<br>';
+    }
+    document.write(star);
+```
+>결과 <br>
+>![결과이미지](images/result37.png)
+
+#### break
+* 원하는 시점에 반복문이나 코드블록에서 벗어나기위해 사용
+```javascript
+    let sum =0;
+    for(let i = 1 ; i<=1000;i++){
+        if(sum > 10000) {
+            break;
+        } else{
+            sum += i;
+        }
+    }
+```
+>결과 <br>
+>![결과이미지](images/result38.png)
+
+>결과 <br>
+>![결과이미지](images/result39.png)
+
+#### continue
+* 반복문의 코드실행을 현 지점에서 중단하고 반복문의 증감식이나 조건식으로 제어를 이동시킴
+* 즉, 반복을 일시적으로 건너뛰어 다음 반복으로 넘어갈 수 있게함
+```javascript
+    let sum2 = 0;
+    for( let i = 0; i<=1000;i++){
+        if(i%5 === 0 || i%7 === 0) continue;
+        sum2 += i;
+    }
+```
+>결과 <br>
+>![결과이미지](images/result40.png)
+
+
+
+#### 초기값 활용(전역변수)
+* for문 에서 초기값은 전역변수 형태로 선언하여 사용할 수도 있다.(비추: 변수 소멸이 안되기때문)
+```javascript
+    let sum =0;
+    let  i = 0;
+    for( ; i<=1000;i++){
+        if(sum > 10000) {
+            break;
+        } else{
+            sum += i;
+        }
+    }
+    document.write(sum);
+
+
+```
