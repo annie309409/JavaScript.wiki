@@ -176,3 +176,23 @@ let jumsu = 65;
 ```
 >결과 <br>
 >![결과이미지](images/result16.png)
+
+
+* 만약, 실행해야할 내용이 2개 이상이라면 ()로 묶고 ,로 구분하여 사용한다.
+```javascript
+    // 임의의 정수를 계속 입력하면 입력한 정수의 합을 계산한다.
+    // 단, 0을 입력하면 실행을 중지하고 지금까지 총합을 출력
+    //지금까지 입력한 모든 정수도 화면에 출력!
+    let flag =false;
+    let sum2 = 0;
+    let bbb = '';
+    let history =[];
+    while(!flag){
+        bbb = parseInt(prompt('아무거나 숫자입력 ㄱㄱ'));
+        (bbb === 0)?flag = true:(sum2+=bbb, history.push(bbb))
+    }
+    document.write(`입력한 숫자의 총 합 : ${sum2} <br>`);
+    document.write(`지금까지 입력한 숫자 : ${history} <br>`);
+```
+>결과<br>
+> ![결과이미지](images/result51.png)
