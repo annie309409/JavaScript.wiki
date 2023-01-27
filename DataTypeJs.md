@@ -37,6 +37,18 @@ let a의 경우 하단과 같은 오류 발생<br>
 >결과 <br>
 >![결과이미지](images/result5.png)
 
+### 다중변수 선언
+* 여러개의 변수를 동시에 선언하는 방법1
+```javascript
+    let a=0,b=2,c=3;
+```
+
+* 여러개의 변수를 동시에 선언하는 방법2
+```javascript
+    let [a,b,c]=[0,2,3];
+```
+
+
 ### 상수(constant)
 * 변하지 않는 값을 담는 그릇
 ```javascript

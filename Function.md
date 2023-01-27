@@ -39,3 +39,95 @@
 >결과<br>
 > ![이미지](./images/result53.png)
 
+```javascript
+    //윤년여부 계산기
+    let yoon ='';
+    function computeLeapYear(year){
+        ((year % 4 ===0 && year%100 != 0) || year % 400 === 0)?
+            yoon = '윤년입니다' : yoon = '평년입니다.';
+        return yoon;
+    }
+    document.write(computeLeapYear(1988));
+```
+>결과<br>
+> ![이미지](./images/result54.png)
+
+
+## 함수 선언방식
+### 선언적 함수 
+* 함수 선언 시 함수를 정의해서 선언하는 방식 
+```javascript
+    function 함수명(){
+    
+    }
+```
+
+## 함수 호출방식
+### 내부참조
+* 함수 정의를 사용하려는 곳 내부에서 호출하여 사용
+```html
+<button>윤년계산기</button>
+<script>
+    const btns = document.querySelector('button');
+    btns[0].onclick = ()=>{
+        document.write(`입력한 년도는: ${computeLeapYear(prompt('년도를 입력해주세요!'))} <br>`)
+    };
+
+    //윤년여부 계산기
+    let yoon ='';
+    function computeLeapYear(year){
+        ((year % 4 ===0 && year%100 != 0) || year % 400 === 0)? yoon = '윤년입니다' : yoon = '평년입니다.';
+        return yoon;
+    }
+
+</script>
+
+```
+>결과<br>
+> ![이미지](./images/result55.png)
+
+
+### 외부참조
+* 함수 정의를 독립적인 소스파일에 작성하고 사용하려는 곳에서 이것을 호출해서 사용할 수 있음
+* script태그의 src속성을 이용해서 소스파일을 지정함
+```html
+//function.html
+<button>피라미드 만들기</button><br>
+
+<script src="./js/function09.js"></script>
+<script>
+    const btns =  document.querySelector('button');
+    btns[0].onclick=()=>{
+        document.write(showPyramid(prompt('방향을 입력해주세요!','정방향,역방향'),prompt('피라미드 층수 입력!')));
+    }
+
+</script>
+
+```
+```javascript
+// function09.js
+    let star = '';
+
+    function showPyramid(dir,n){
+        if(dir==='정방향'){
+            for(let i = 0 ; i<n; i++){
+                for(let j=0 ; j<=i; j++) {
+                    star += '*';
+                }
+                star +='<br>';
+            }
+        }else{
+            for(let i = 0 ; i < n; i++){
+                for(let j = 0 ; j < n; j++) {
+                    (j<i) ?star += '&nbsp':star += '*';
+                }
+                star += '<br>';
+            }
+        }
+        return star;
+    }
+
+```
+>결과<br>
+> ![이미지](./images/result56.png)
+
