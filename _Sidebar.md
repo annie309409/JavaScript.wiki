@@ -108,6 +108,22 @@
 </details>
 
 
+<details>
+<summary>자바스크립트 스코프</summary>
+
+1. [개요](
+   https://github.com/annie309409/JavaScript/wiki/jsScope#개요)
+   1. [전역스코프(Global Scope)](
+      https://github.com/annie309409/JavaScript/wiki/jsScope#전역(Global-Scope))
+   2. [지역스코프(Local Scope)](
+      https://github.com/annie309409/JavaScript/wiki/jsScope#지역(Local-Scope))
+   3. [함수스코프(Function Scope)](
+      https://github.com/annie309409/JavaScript/wiki/jsScope#함수(Function-Scope))
+2. [발생이슈](https://github.com/annie309409/JavaScript/wiki/jsScope#발생이슈)
+   1. [호이스팅(hoisting))](
+      https://github.com/annie309409/JavaScript/wiki/jsScope#호이스팅(hoisting))
+</details>
+
 ## ⚙ 자바스크립트 알고리즘
 <details>
 <summary> 자연수의 연산</summary>

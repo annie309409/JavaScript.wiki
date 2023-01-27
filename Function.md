@@ -102,6 +102,48 @@
 >결과<br>
 > ![이미지](./images/result60.png)
 
+### 콜백함수
+* 다른 함수의 인자로 사용되는 함수 혹은 어떤 이벤트에 의해 호출되는 함수를 의미함.
+* 주로 프로그램이 실행되는 동안 지속적으로 수행해야하는 작업이 있을때 사용. (비동기적 처리)
+
+````javascript
+
+    let showHello=(callback,name)=>{
+        for(let i = 1 ; i < 10; i++){
+            callback(name);
+        }
+    };
+    
+    let sayHello= (aa) => document.write(`hi~ ${aa}<br>`);
+    
+    showHello(sayHello,'annie');
+````
+```javascript
+    let showHello=(callback)=>{
+        for(let i =0 ; i<10; i++){
+            //콜백호출
+            callback;
+        }
+    };
+    let sayHello=()=>console.log('hello,World!');
+    showHello(sayHello());
+
+```
+>결과<br>
+> ![이미지](./images/result67.png)
+
+
+#### setTimeOut
+* 비동기적 처리 방식의 내장함수 중 하나로, n초 이후에 한번만 실행하고 끝나는 함수
+
+
+#### setInterval
+
+
+### 콜백지옥 
+* 주로, 프로그램이 실행되는 동안 지속적으로 수ㅠ행해야하는 작업이 
+
+
 ## 함수 호출방식
 ### 내부참조
 * 함수 정의를 사용하려는 곳 내부에서 호출하여 사용
