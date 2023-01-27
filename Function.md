@@ -53,14 +53,54 @@
 > ![이미지](./images/result54.png)
 
 
-## 함수 선언방식
+## 함수 종류
+### 내장함수 
+* 자바스크립트에 기본적으로 내장되어있는 함수로 선언없이 바로 사용할 수 있음
+
 ### 선언적 함수 
-* 함수 선언 시 함수를 정의해서 선언하는 방식 
+* 함수를 정의해서 선언하는 방식 
 ```javascript
     function 함수명(){
     
     }
 ```
+
+### 익명함수 
+* 자바스크립트에게 함수는 1급시민으로, 값으로도 취급할 수 있다.
+* 따라서, 함수를 익명으로 정의한 후 변수에 대입하는 식으로 함수를 선언할 수 있다.
+```javascript
+    let hi = function(name){ return `what's up ${name}`};
+    console.log(hi('annie!'));
+```
+>결과<br>
+> ![이미지](./images/result57.png)
+
+### 화살표함수(ES6)
+* ES6에서 추가된 함수형태로 , 함수를 간단하게 사용할 수 있음 
+
+```javascript
+    let hi = e => {return `what's up ${e}`};
+    console.log(hi('buddy!'));
+```
+>결과<br>
+> ![이미지](./images/result58.png)
+
+* return제외 한줄짜리 함수는 중괄호가 없어도 됨
+```javascript
+    let hi = e=>console.log(`${e}야, 안뇽안뇽!!`);
+    hi('annie');
+
+```
+>결과<br>
+> ![이미지](./images/result59.png)
+
+* return 없이 바로 변수에 넣어서 사용가능
+```javascript
+    let hi = e=>`${e}야, 안뇽안뇽!!`;
+    console.log(hi('annie'));
+```
+>결과<br>
+> ![이미지](./images/result60.png)
 
 ## 함수 호출방식
 ### 내부참조
@@ -130,4 +170,3 @@
 ```
 >결과<br>
 > ![이미지](./images/result56.png)
-

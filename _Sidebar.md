@@ -87,6 +87,32 @@
 
 </details>
 
+<details>
+<summary>자바스크립트 함수</summary>
+
+1. [개요](
+   https://github.com/annie309409/JavaScript/wiki/Function#개요)
+   1. [paramter,argument](
+   https://github.com/annie309409/JavaScript/wiki/Function#paramter,argument)  
+   2. [return](
+   https://github.com/annie309409/JavaScript/wiki/Function#return)
+2. [함수종류](https://github.com/annie309409/JavaScript/wiki/Function#함수-종류)
+   1. [내장함수](
+      https://github.com/annie309409/JavaScript/wiki/Function#내장함수)
+   2. [선언적 함수](
+      https://github.com/annie309409/JavaScript/wiki/Function#선언적-함수)   
+   3. [익명함수](
+      https://github.com/annie309409/JavaScript/wiki/Function#익명함수)
+   4. [화살표함수](
+      https://github.com/annie309409/JavaScript/wiki/Function#화살표함수(ES6))
+3. [함수호출방식](https://github.com/annie309409/JavaScript/wiki/Function#함수-호출방식)
+   1. [내부참조](
+   https://github.com/annie309409/JavaScript/wiki/Function#내부참조)
+   2. [외부참조](
+      https://github.com/annie309409/JavaScript/wiki/Function#외부참조)
+</details>
+
+
 ## ⚙ 자바스크립트 알고리즘
 <details>
 <summary> 자연수의 연산</summary>
