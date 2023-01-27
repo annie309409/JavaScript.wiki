@@ -70,14 +70,11 @@
 
 1. [조건문](https://github.com/annie309409/JavaScript/wiki/Control#조건문)
    1. [코드블록](https://github.com/annie309409/JavaScript/wiki/Control#코드블록)
-   2. [If](
-      https://github.com/annie309409/JavaScript/wiki/Control#if)
-   3. [switch](
-      https://github.com/annie309409/JavaScript/wiki/Control#switch)
+   2. [If](https://github.com/annie309409/JavaScript/wiki/Control#if)
+   3. [switch](https://github.com/annie309409/JavaScript/wiki/Control#switch)
    4. [조건식의 조건](https://github.com/annie309409/JavaScript/wiki/Control#조건식의-조건)
    5. [중첩조건문](https://github.com/annie309409/JavaScript/wiki/Control#중첩조건문)
    6. [다중조건문](https://github.com/annie309409/JavaScript/wiki/Control#다중조건문)
-
 2. [반복문](https://github.com/annie309409/JavaScript/wiki/Control#반복문)
    1. [for](https://github.com/annie309409/JavaScript/wiki/Control#for)
       1. [무한반복문](https://github.com/annie309409/JavaScript/wiki/Control#무한반복(Infinit-Loop))
