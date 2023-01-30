@@ -12,7 +12,7 @@ dooli[3];
 >![결과이미지](images/result42.png)
 
 ### 엘리먼트출력
-#### 엘리먼트출력-for
+#### 엘리먼트 출력방법-for
 * 배열의 각 엘리먼트를 출력하기위해 반복문 사용
 ```javascript
 let dooli = ['둘리','또치','고길동','마이콜','희동이'];
@@ -107,13 +107,12 @@ let person = new Object();
     person.name = '혜교';
     person.email ='abc@abs.com';
     person.phone = '123-456-789';
-}
 
 ```
 >결과 <br>
 >![결과이미지](images/result70.png)
 
-#### 객체속성 접근하기
+#### value접근방법-반복문
 * 객체속성에 접근하거나 다룰려면 객체명.키이름 형식으로 사용하거나 
 * 객체명[키이름]형식으로 사용한다.
 
@@ -191,11 +190,10 @@ let person ={
 >결과 <br>
 >![결과이미지](images/result73.png)
 
-
 ### Set 객체
 * 배열과 유사한 자료구조이다.
 * 배열은 저장순서를 기억하고 중복값을 허용하지만, set은 중복값을 허용하지 않는다.
-#### add
+#### value추가방법-add
 * set에서는 add를 사용한다. (배열의 push와 동일)
 ```javascript
     let nums = new Set();
@@ -223,7 +221,7 @@ let person ={
 >![결과이미지](images/result75.png)
 >![결과이미지](images/result76.png)
 
-#### 반복문들 
+#### value출력방법-반복문 
 * set에서는 for of를 사용하여  value에 접근하는것이 좋다.
 ```javascript
     let nums = new Set();
@@ -249,8 +247,7 @@ let person ={
 >결과 <br>
 >![결과이미지](images/result77.png)
 
-
- ### Map
+### Map
  * 키와 값으로 데이터를 저장하는 object와 유사한 자료구조 이나, 
  * Object와는 다르게 속성만 포함할 수 있다. (검색속도가 다른것에 비해서 빠름)
 ```javascript
@@ -264,7 +261,19 @@ let person ={
 >결과 <br>
 >![결과이미지](images/result78.png)
 
-#### get
+#### value추가방법-set
+```javascript
+    let person = new Map();
+        person.set('name','둘리');
+        person.set('age',1545454);
+        person.set('email','hoihoi@icecatle.com');
+    
+
+```
+>결과 <br>
+>![결과이미지](images/result78.png)
+
+#### vlaue출력방법-get
 * map을 출력하는 방법은 get을 사용하는 방법밖에 없다.
 ```javascript
  let person = new Map();
@@ -281,7 +290,7 @@ let person ={
 >결과 <br>
 >![결과이미지](images/result79.png)
 
-#### 반복문들
+#### value출력방법-반복문
 * map에서는 foreach문을 사용하여 객체에 접근하는 것이 좋다.
 ```javascript
    let person = new Map();
