@@ -41,6 +41,17 @@
       1. [push](https://github.com/annie309409/JavaScript/wiki/DatastJS#엘리먼트추가-push)
 2. [객체](
    https://github.com/annie309409/JavaScript/wiki/DatastJS#객체(Object))
+   1. [객체속성](https://github.com/annie309409/JavaScript/wiki/DatastJS#속성(Property))
+   2. [객체형태](https://github.com/annie309409/JavaScript/wiki/DatastJS#객체형태)
+   3. [this](https://github.com/annie309409/JavaScript/wiki/DatastJS#this)
+      1. [value추가-add](https://github.com/annie309409/JavaScript/wiki/DatastJS#value추가방법-add)
+      2. [value출력-반복문](https://github.com/annie309409/JavaScript/wiki/DatastJS#value출력방법-반복문)
+   4. [Set](https://github.com/annie309409/JavaScript/wiki/DatastJS#Set)
+      1. [value추가-set](https://github.com/annie309409/JavaScript/wiki/DatastJS#value추가방법-set)
+      2. [value출력-get](https://github.com/annie309409/JavaScript/wiki/DatastJS#value출력방법-get)
+      3. [value출력-반복문](https://github.com/annie309409/JavaScript/wiki/DatastJS#value출력방법-반복문)
+   5. [Map](https://github.com/annie309409/JavaScript/wiki/DatastJS#Map)
+
 </details>
 
 

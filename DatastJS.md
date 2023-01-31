@@ -78,8 +78,6 @@ dooli.length;
 >결과 <br>
 >![결과이미지](images/result44.png)
 
-
-
 ## 객체(Object)
 * 자바크립트는 기본 자료형을 제외한 나머지가 모두 객체이다.(key-value로 구성된 속성들의 집합)
 변수 하나에 여러 종류의 데이터를 담을 수 있다.
@@ -190,7 +188,7 @@ let person ={
 >결과 <br>
 >![결과이미지](images/result73.png)
 
-### Set 객체
+### Set
 * 배열과 유사한 자료구조이다.
 * 배열은 저장순서를 기억하고 중복값을 허용하지만, set은 중복값을 허용하지 않는다.
 #### value추가방법-add
@@ -245,7 +243,7 @@ let person ={
     }
 ```
 >결과 <br>
->![결과이미지](images/result77.png)
+>![결과이미지](images/result7
 
 ### Map
  * 키와 값으로 데이터를 저장하는 object와 유사한 자료구조 이나, 
@@ -317,3 +315,80 @@ let person ={
 ```
 >결과 <br>
 >![결과이미지](images/result80.png)
+
+
+### 객체 사용하기
+* 객체는 아래와 같이 함수(매서드)를 저장하여 사용할 수 있다.
+* 그러나, 하단의 방법은 해당 오브젝트에 자료가 추가될때마다 함수가 로딩되는 단점이 발생한다. 
+```javascript
+    // 성적처리 프로그램 v4
+    // 이름, 국어, 영어, 수학을 입력받아
+    //  총점, 평균, 학점을 계산한 뒤 결과 출력
+    // 단, 학생이름과 성적은 SungJuk이라는 객체에 저장
+    //  SungJuk 객체 안 computeSungJuk메서드에 매개변수를 전달하여
+    //  총점, 평균, 학점을 처리하고
+    //  SungJuk객체의 showSungJuk이라는 함수를 이용하여 처리결과 반환
+    
+    let SungJuk = new Object();
+        SungJuk.name ='둘리';
+        SungJuk.kor = 80;
+        SungJuk.eng = 70;
+        SungJuk.math = 90;
+        SungJuk.computeSungJuk = function(){
+                let grade  = [];
+                let total  =  parseInt(this.kor) + parseInt(this.eng) + parseInt(this.math);
+                let avg  =  ~~(total/3);
+                    switch (avg/10){
+                    case 10:  grade  = '수'; break;
+                    case 9:  grade  = '수'; break;
+                    case 8:  grade  = '우'; break;
+                    case 7:  grade  = '미'; break;
+                    case 6:  grade  = '양'; break;
+                    default :  grade  = '가';
+                    }
+                return grade;
+        }
+        SungJuk.showSungJuk = function(){
+                return  `이름 : ${this.name} <br> 수학점수 : ${this.math} <br>영어점수 : ${this.eng} <br>국어점수 : ${this.kor} <br>총점 : ${this.total} <br>평균 : ${this.avg} <br>학점 : ${this.grade} <br>`
+        }
+    SungJuk.showSungJuk();
+```
+
+* 따라서, 다음과 같이 데이터용 객체를 따로 두고, 개별함수를 사용하는것이 좋다.
+```javascript
+    let SungJuk2 = new Object();
+    SungJuk2.name ='둘리';
+    SungJuk2.kor = 80;
+    SungJuk2.eng = 70;
+    SungJuk2.math = 90;
+    SungJuk2.total = 0;
+    SungJuk2.avg = 0;
+    SungJuk2.grade = '';
+    
+    // 데이터오브젝트와 별개로 관리하는 것이 좋음 
+    // 이렇게 하는 이유는 데이터 객체가 만들어질때마다 함수가 다시 만들어지기때문
+    // 또한, 협업을 위해서 모듈단위로 나눠 담아서 사용하는것이 좋음
+    let computeSungJuk =(sj)=>{
+        sj.total = sj.math + sj.kor + sj.eng;
+        sj.avg =  ~~(sj.total/3);
+        switch (sj.avg/10){
+            case 10:  sj.grade  = '수'; break;
+            case 9:  sj.grade  = '수'; break;
+            case 8:  sj.grade  = '우'; break;
+            case 7:  sj.grade  = '미'; break;
+            case 6:  sj.grade  = '양'; break;
+            default :  sj.grade  = '가';
+        }
+        return sj.grade;
+    }
+    
+    // 매개변수에 전체 객체를 전달해서 사용
+    let showSungJuk = (sj)=>{
+        return  `이름 : ${sj.name} <br> 수학점수 : ${sh.math} <br>영어점수 : ${sj.eng} <br>국어점수 : ${sj.kor} <br>총점 : ${sj.total} <br>평균 : ${sj.avg} <br>학점 : ${sj.grade} <br>`
+    }
+    
+    computeSungJuk(SungJuk2);
+    showSungJuk(SungJuk2);
+```
+
+
