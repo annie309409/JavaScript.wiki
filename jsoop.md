@@ -288,7 +288,7 @@
     document.write(heyho);
 ```
 > 결과 <br>
-> ![결과이미지](./images/result103.png)
+> ![결과이미지](./images/result104.png)
 
 
 
