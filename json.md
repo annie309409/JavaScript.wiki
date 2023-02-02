@@ -13,28 +13,36 @@
 
 ````
 ### 직렬화/역직렬화
-* stringify(직렬화) : 객체를 문자열로 변환하는 함수, 데이터를 서버로 전송또는 객체 출력시 사용
-* parse
+* stringify(직렬화) : 객체를 문자열로 변환하는 함수, 객체를 출력하거나 통신할 때 사용한다.
+* 객체 내에는 toString()이라는 함수를 overriding하여 사용할 수 있지만, toSrting()의 경우엔 통신하고하자는 값들을 일일이 지정해줘야하는 단점이 있다. 따라서 직렬화를 사용하면 간단하게 작성할 수 있다. 
 ```javascript
-    //user객체 출력하기
     let user={
-        'userid': 'avx',
-        'userpw': 'ddd',
+    'userid': 'avx',
+    'userpw': 'ddd',
         toString(){
-            return `${this.userid}${this.userpw}`
+            return `${this.userid} <br>${this.userpw}`
         }
     }
-    // stringfy만으로 객체 내용을 출력할 수 있음
-    console.log(JSON.stringify(user))
-
-
-    //객체 내용을 출력하기위해 toString함수추가
-    //하지만 객체의 속성이 추가되면 toString함수도 수정필요
-    //stringfy
-
-
+    document.write(user+'<br>');
+    
+    user={
+        'userid': 'avx2',
+        'userpw': 'ddd2',
+    }
+    let json = JSON.stringify(user);
+    document.write(json);
 ```
+> 결과<br>
+> ![결과이미지](./images/result124.png);
 
+* parse(역직렬화): 문자열을 객체로 변환하는 함수, 통신받은 문자열을 편리하게 사용할 수 있다.
+
+```javascript
+    let user = '{"userid":"abcd","password":"efg"}';
+    let obj= JSON.parse(user);
+```
+> 결과<br>
+> ![결과이미지](./images/result125.png);
 
 ## CSV
 * 컬럼이있는 데이터를 텍스트 형태로 저장한 파일이다.
@@ -46,4 +54,12 @@
 ```
 
 ## XML
-* 
+* 확장된 마크업언어로 보여짐
+* 데이터보다 데코레이션이 많다는 단점이있음
+* CSV에 비해서 직렬화/역직렬화는 편하지만 데이터 정의시 쓸데없는 코드가 많이 필요함
+```xml
+    <user>
+         <userid></userid>
+         <password></password>
+    </user>
+```

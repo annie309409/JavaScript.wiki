@@ -225,4 +225,5 @@
 > ![이미지](./images/result56.png)
 
 ## 고차함수
+### filter
 
