@@ -1,4 +1,3 @@
-## welcome to JavaScript world ! 
 이곳은 자바스크립트의 기초 및 알고리즘 정리 wiki페이지 입니다.
 아래의 목록을 참고해 주세요!
 
