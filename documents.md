@@ -148,3 +148,133 @@
 > ![이미지](./images/result134.png);
 
 
+
+
+## DOM
+### 선택자
+#### document.Element(s)By...
+* element(단수)의 경우엔 바로 사용가능
+* elements(복수)의 경우엔 유사배열인 html collection으로 넘어옴
+#### document.querySelector(All)..
+* qeurySelector(단수)의 경우엔 바로 사용가능
+* querySelectorAll(복수)의 경우엔 list collection으로 넘어옴
+
+### 속성다루기
+* 특정요소의 속성을 다룰때 사용한다.
+* 해당 속성은 화면상에는 보여지지만, 실제소스와는 다르다.
+* 크롤링시 동적으로 생성되는 소스가 문제가 될 수 있다.
+#### setAttribute
+```html
+<div><img alt="이미지"/></div>
+<div><button type="button">이미지</button></div>
+<script>
+        const btn1 = document.querySelector('button');
+        const img = document.querySelector('div>img');
+        let showimg = ()=>{
+                img.setAttribute('src','./img/result20.png');
+                img.setAttribute('alt','노드테스트 이미지');
+                img.setAttribute('width','80px');
+        };
+        btn1.onclick=showimg;
+</script>
+```
+>결과<br>
+> ![이미지](./images/result135.png)
+
+### 요소추가
+* 태그이름을 인자로 전달해서 문서상에 새로운 요소를 생성하려면 createElement를 사용
+* 지정한 요소를 특정 요소의 자식 요소로 추가하려면
+        appendChild를 사용
+* 텍스트 노드를 추가하려면 createTextNode를 사용
+```javascript
+    const img2 =  document.querySelector('.creatImg');
+    const img2btn =  document.querySelector('.creatImg+button');
+    let showimg2 = ()=>{
+      //   img태그를 만든다 createElement
+      let img  = document.createElement('img');
+      img.setAttribute('src','./img/zebra.jpg');
+      img.setAttribute('width','200px');
+      
+      // 만들어진 img파일을 넣는다 
+      img2.innerHTML = img.outerHTML;
+    };
+```
+
+```html
+<div class="sj"></div>
+<script>
+    const sj =  document.querySelector('.sj');
+  // table , tr, th, td태그등을 이용하여 이름, 국어, 수학을 목록형태로 출력
+    let sub = ['이름','국어','영어','수학'];
+    let sjdata = [
+                    ['이름','국어','영어','수학'],
+                    ['지현',98,98,98],
+                    ['수지',98,98,98],
+                    ['혜교',98,98,98],
+                    ['도우너',98,98,98],
+                    ['고길동',98,98,98],
+                    ['둘리',98,98,98]
+                ];
+
+    //테이블 생성
+    let table = document.createElement('table');
+    table.setAttribute('border','1px solid black');
+    table.setAttribute('width','500px');
+    table.setAttribute('cellspacing','0');
+    table.setAttribute('cellpadding','10');
+    let tr =  document.createElement('tr');
+    let th =  document.createElement('th');
+    let txt = document.createTextNode('');
+    let td =  document.createElement('td');
+    // div안에 table 추가
+    sj.appendChild(table);
+    // 테이블안에 tr추가
+    table.appendChild(tr);
+
+    for(let i =0; i<sjdata.length; i++){
+      tr =  document.createElement('tr');
+      table.appendChild(tr);
+        for (let j of sjdata[i]){
+          txt = document.createTextNode(j);
+          (i===0)?(th = document.createElement('th'),tr.appendChild(th),th.appendChild(txt))
+                  :(td = document.createElement('td'),td.setAttribute('align','center'), tr.appendChild(td),td.appendChild(txt));
+        }
+    }
+  </script>
+
+```
+>결과<br>
+> ![이미지](./images/result136.png)
+
+
+
+### 요소재설정 
+#### innterText
+* html안의 텍스트 변경
+
+#### innerHTML
+* innterText보다는 innerHTML를 권고함. html 파서로 부터 쓸데없는코드를 제거하여 해킹을 방지할 수 있다.
+
+#### textContent
+* 요소에 텍스트 컨텐츠를 가져오거나 변경할 때 사용 한다.
+
+```html
+  <span>~1</span>
+  <span>-2-</span>
+  <span>-3-</span>
+  <p>게임목록</p>
+  <ul class="games"></ul>
+
+  <script>
+    let msg= document.querySelectorAll('span');
+    let games= document.querySelector('ul.games');
+
+    msg[0].innerHTML= '<p>hello! world!!<p>';
+    msg[1].innerText= '<p>hello! world!!</p>';
+    msg[2].textContent= '<p>hello! world!!</p>';
+    games.innerHTML = '<li>포켓몬 아르세우스</li>'
+    games.textContent += '<li>GTA5</li>'
+  </script>
+```
+>결과<br>
+> ![이미지](./images/result137.png)
