@@ -103,6 +103,8 @@
 </script>
 
 ```
+>결과<br>
+> ![이미지](./images/result140.png)
 
 #### keyup 
 * 누르고 있던 키를 뗄때(텍스트 입력중)
@@ -177,7 +179,8 @@
     });
 </script>
 ```
-
+>결과<br>
+> ![이미지](./images/result141.png)
 
 
 #### dblclick
@@ -247,6 +250,8 @@
         usr_age.addEventListener('blur',(e)=>{ch_ag(e.currentTarget.value);});
     </script>
 ```
+>결과<br>
+> ![이미지](./images/result139.png)
 
 #### change 
 * select, checkbox, radio button의 상태가 바뀌었을때 
