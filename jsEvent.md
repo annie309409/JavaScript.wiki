@@ -82,14 +82,104 @@
 ### 키보드 관련
 #### keydown 
 * 키를 누르고 있을때(텍스트 입력x, 순수하게 키 입력만 감지)
+```html
+<!--글자수 체크 기계 만들기-->
+<!--html부분-->
+<h2>글자수 체크</h2>
+<textarea id="intro" rows="5" cols="50"></textarea>
+<div><span id="charcnt">0</span>/100</div>
+<!--script부분-->
+<script>
+    let intro = document.querySelector('#intro');
+    let charcnt = document.querySelector('#charcnt');
+
+    intro.addEventListener('keydown',(e)=>{
+        charcnt.textContent = e.currentTarget.value.length+1;
+        if(intro.value.length>=100){
+            charcnt.textContent=100;
+            e.currentTarget.value = e.currentTarget.value.substring(0,100);
+        }
+    });
+</script>
+
+```
+
 #### keyup 
 * 누르고 있던 키를 뗄때(텍스트 입력중)
 #### keypress 
 * 키를 누르고 뗏을때(주로 입력가능한 텍스트 키 중점)
 
+
+
 ### 마우스 관련
 #### click 
 * 마우스버튼을 클릭했을때
+```html
+<!-- 각 form에 값을 입력하면 넘어가고, 값이 입력되지 않으면 입력해달라는 문구 발생-->
+<!--html 부분-->
+<h2>회원가입 validator</h2>
+<form action="">
+    <div>
+        <div>아이디(uid)
+            <input type="text" name="uid"></div>
+        <div id="warn1" class="warn"></div>
+
+        <div>비밀번호(pwd)
+            <input type="password" name="pwd"></div>
+        <div id="warn2" class="warn"></div>
+
+        <div>이름(name)
+            <input type="text" name="name"></div>
+        <div id="warn3" class="warn"></div>
+
+        <div>성별(gender)
+            남<input type="radio" name="gender" value="m">
+            여<input type="radio" name="gender" value="f">
+        </div>
+        <div id="warn4" class="warn"></div>
+
+        <button type="button" id="joinbtn">입력완료</button>
+    </div>
+</form>
+
+<!--script 부분-->
+<script>
+    let uid = document.querySelector('input[name="uid"]');
+    let pwd = document.querySelector('input[name="pwd"]');
+    let name = document.querySelector('input[name="name"]');
+    let gender = document.querySelectorAll('input[name="gender"]');
+    let wrn = document.querySelectorAll('.warn');
+    let joinbtn =  document.querySelector('#joinbtn');
+    for(let i of wrn){ i.style.color='red';}
+
+    let checkJoinFrm =(wRn,val,dom,msg)=>{
+        wRn.textContent = '';
+        if(dom.value == val){
+            wRn.textContent = `${msg}를 입력하세요!!`;
+            dom.focus();
+        }
+    };
+
+    let ckboxFrm=(val)=>{
+        wrn[3].textContent = ``;
+        if(val[0].checked || val[1].checked){
+            wrn[3].textContent = ``;
+        }else{
+            wrn[3].textContent = `성별을 선택하세요!`;
+        }
+    }
+
+    joinbtn.addEventListener('click',()=>{
+        checkJoinFrm(wrn[0],'',uid,'아이디');
+        checkJoinFrm(wrn[1],'',pwd,'패스워드');
+        checkJoinFrm(wrn[2],'',name,'이름');
+        ckboxFrm(gender);
+    });
+</script>
+```
+
+
+
 #### dblclick
 * 마우스버튼을 더블클릭했을때
 #### mouseover 
@@ -102,6 +192,62 @@
 * 요소가 포커스를 얻을때 
 #### blur 
 * 요소가 포커스를 잃을때
+```html
+<!--아이디 패스워드 체크기계-->
+<!--html부분-->
+    <form action="">
+        <div><label for="usr_id">아이디</label><input type="text" id="usr_id" name="user_id"></div>
+        <div><label for="usr_ph">전화번호</label><input type="text" id="usr_ph" name="user_phone" disabled></div>
+        <div><label for="usr_age">나이</label><input type="text" id="usr_age" name="user_age" disabled></div>
+        <p id="msg">아이디부터 차례로 입력해주세요!</p>
+    </form>
+    
+    <!--script부분-->
+    <script>
+        let usr_id  = document.querySelector('#usr_id');
+        let usr_ph  = document.querySelector('#usr_ph');
+        let usr_age  = document.querySelector('#usr_age');
+        let msg  = document.querySelector('#msg');
+        let flag = false;
+        //반복함수
+        let chck = (tt,reRe,uid)=>{
+            let result = `${tt}가 올바른 형식이 아닙니다.`;
+            flag=false;
+            msg.style.color='red';
+            let re = reRe;
+            if(re.test(uid)){result=`${tt}가 올바른 형식입니다.`; flag=true; msg.style.color='black'}
+            msg.textContent=result;
+        }
+        // 아이디 제대로 입력되었는지 체크
+        let ch_id =(uid)=>{
+            chck('아이디', /^[a-z]{5,17}$/,uid);
+        };
+        // 전화번호 제대로 입력되었는지 체크= 011,012,015,016,018,019로 시작
+        let ch_ph =(uph)=>{
+            chck('전화번호', /^01[125689]-\d{3,4}-\d{4}$/,uph);
+        };
+        // 나이가 제대로 입력되었는지 체크
+        let ch_ag =(uag)=>{
+            chck('나이', /^\d{1,2}$|^100$/,uag);
+        };
+    
+        //이벤트 핸들러 등록
+        usr_id.addEventListener('blur',(e)=>{
+            ch_id(e.currentTarget.value);
+            if(flag){
+                usr_ph.removeAttribute('disabled');
+            }
+        });
+        usr_ph.addEventListener('blur',(e)=>{
+            ch_ph(e.currentTarget.value);
+            if(flag){
+                usr_age.removeAttribute('disabled');
+            }
+        });
+        usr_age.addEventListener('blur',(e)=>{ch_ag(e.currentTarget.value);});
+    </script>
+```
+
 #### change 
 * select, checkbox, radio button의 상태가 바뀌었을때 
 #### submit 
