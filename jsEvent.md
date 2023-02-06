@@ -258,3 +258,5 @@
 #### submit 
 * submit 버튼을 클릭했을때
 
+###### 참고
+[이벤트 핸들러 실습내용](https://github.com/annie309409/JavaScript/blob/master/event.html)
