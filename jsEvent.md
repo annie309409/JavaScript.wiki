@@ -1,4 +1,21 @@
 # 자바스크립트 이벤트 
+## 목차
+1. [개요](#개요)
+2. [이벤트 핸들러](#이벤트-핸들러)
+   1. 등록방법
+      2. inline
+      3. inline-property
+      4. addEventListener
+3. [이벤트 종류](#이벤트-종류)
+   1. 브라우저 관련
+   2. 키보드 관련
+   3. 마우스 관련
+   4. input/select관련
+     
+4. [이벤트 버블링](#이벤트-버블링)
+5. [form관련 컨트롤 ](#이벤트-버블링)
+
+
 ## 개요
 * 이벤트는 사용자가 웹페이지를 이용하면서 발생시키는 어떤 행위를 의미한다.
 * 버튼을 클릭하거나 브라우저 크기를 변경하거나 html 문서가 브라우져에 의해 로드되었거나 특정 키를 눌렀거나 하는 것을 의미 한다 
@@ -51,22 +68,6 @@
         btn3.addEventListener('click',sayHello);
     </script>
 ```
-
-### 간단한 폼 체크
-#### blur
-* focus가 해제되었을때 발생하는 이벤트
-```html
-<label for="foc">focus on</label><input type="text" id="foc">
-<script>
-    let fo = document.querySelector('#foc');
-    let label = document.querySelector('label');
-    fo.addEventListener('blur',()=>{
-        label.innerHTML='focus off!';
-    }) 
-</script>
-```
->결과<br>
->![이미지](./images/result138.png)
 
 ## 이벤트종류
 ### 브라우저 관련
@@ -260,3 +261,147 @@
 
 ###### 참고
 [이벤트 핸들러 실습내용](https://github.com/annie309409/JavaScript/blob/master/event.html)
+
+## 이벤트 버블링/ 이벤트 캡쳐링
+### 개요
+* 버블링 : 자식요소에서 발생한 이벤트가 부모요소로 전파되는 것을 의미한다.
+* 캡쳐링 : 자식요소에서 발생한 이벤트가 부모요소로부터 시작하여 이벤트를 발생시킨 자식요소까지 전파하는것을 의미한다.
+
+* 버블링 예시
+```html
+<div class="btn">
+   <div class="btn">
+      <div class="btn">
+         버튼클릭!
+      </div>
+   </div>
+</div>
+<script>
+   let btn= document.querySelectorAll('.btn');
+   btn.forEach((e,idx)=>{
+        e.addEventListener('click',(e)=>{
+           fn(e,idx);
+        },false)
+     })
+   let fn = (e,idx)=>{
+      alert('함수실행!'+idx)
+   }
+
+</script>
+```
+>결과<br>
+> ![이미지](./images/result0206002.png)
+
+
+* 캡쳐링 예시 
+  * addEventListener함수에 option을 true로 설정함으로써 이벤트 대상의 DOM 트리 하위에 위치한 자손 EventTarget으로 이벤트가 전달되기 전에, 이 수신기가 먼저 발동돼야 함을 나타낸다.
+```html
+<div class="btn">
+   <div class="btn">
+      <div class="btn">
+         버튼클릭!
+      </div>
+   </div>
+</div>
+<script>
+   let btn= document.querySelectorAll('.btn');
+   btn.forEach((e,idx)=>{
+      e.addEventListener('click',(e)=>{
+         fn(e,idx);
+      },true)
+   })
+   let fn = (e,idx)=>{
+      alert('함수실행!'+idx)
+   }
+
+</script>
+```
+>결과<br>
+> ![이미지](./images/result0206003.png)
+
+* 위와 같은 버블링 캡쳐링은, 부모요소와 자식요소의 이벤트가 따로 들어가야할때 문제가 되며 아래와 같은 방법으로 방지할 수 있다.
+
+### 방지방법
+#### event.stopPropagation()
+* target요소의 최상위 요소 이벤트만 동작시키고 하위요소들에게 이벤트를 전달하지 않는다.
+* 버블링의 경우 탐색한 dom으로 부터 상위로 올라가서 html태그와 document및 window 까지 전파되기때문에 반드시 전파를 차단시켜야한다.
+```html
+<div class="btn">
+   <div class="btn">
+      <div class="btn">
+         버튼클릭!
+      </div>
+   </div>
+</div>
+<script>
+   let btn= document.querySelectorAll('.btn');
+   btn.forEach((e,idx)=>{
+      e.addEventListener('click',(e)=>{
+         fn(e,idx);
+      },false)
+   })
+   let fn = (e,idx)=>{
+      e.stopPropagation();
+      alert('함수실행!'+idx)
+   }
+</script>
+```
+>결과<br>
+> ![이미지](./images/result0206004.png)
+
+## 태그 고유이벤트
+* 다음과같은 태그들은 고유 이벤트를 가지고있다.
+* a : 클릭시 다른링크로 이동 
+* submit : 클릭시 form안의 데이터를 가지고 action페이지로 이동
+### event.preventDefault
+* 해당이벤트들의 문제점은, 해당이벤트와 더불어 다른 이벤트를 지정하고싶을 때 해당이벤트의 고유이벤트가 먼저 발생한다는 단점이있다.
+* e.g.1 a태그 에서 링크로 이동 시키고싶지 않을 때
+```html
+<a href="https://naver.com">네이버 이동</a>
+<script>
+    document.querySelector('a').addEventListener('click',(e)=>{
+        e.preventDefault();
+        alert('이페이지는 더이상제공되지 않습니다.');
+    });
+</script>
+```
+>결과<br>
+> ![이미지](./images/result0206005.png)
+
+
+* e.g.2 회원가입시 양식에 맞는데이터인지 확인 후 값을 넘겨야할 때
+```html
+<form name="fm1">
+    <label for="user_id">아이디</label>
+    <input type="text" id="user_id" name="user_id">
+    <label for="user_pw">패스워드</label>
+    <input type="text" id="user_pw" name="user_pw">
+    <p class="wrn"></p>
+    <button type="submit">로그인</button>
+</form>
+</body>
+<script>
+    let fm = document.fm1;
+    let btn =document.querySelector('button');
+    let msg =document.querySelector('.wrn');
+    console.log(msg);
+
+    btn.addEventListener('click',(e)=>{
+        e.preventDefault();
+        msg.textContent ='';
+        if(fm.user_id.value =='' || fm.user_pw.value ==''){
+            msg.textContent ='아이디나 패스워드를 입력해주세요!'
+        }else{
+            msg.textContent ='';
+            fm.method='post';
+            fm.action = 'http://www.naver.com';
+            fm.submit();
+        }
+    });
+</script>
+```
+>결과<br>
+> ![이미지](./images/result0206007.png)
+
+## Form관련 DOM컨트롤
+[forms](https://github.com/annie309409/JavaScript/wiki/forms)포스팅에서 확인!

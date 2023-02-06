@@ -154,6 +154,77 @@
    2. [함수용클래스](https://github.com/annie309409/JavaScript/wiki/jsoop#함수용-클래스)
 </details>
 
+
+<details>
+<summary>자바스크립트 이벤트</summary>
+
+1. [개요](https://github.com/annie309409/JavaScript/wiki/jsEvent)
+2. [이벤트 핸들러](https://github.com/annie309409/JavaScript/wiki/jsEvent#이벤트-핸들러)
+   1. [등록방법](https://github.com/annie309409/JavaScript/wiki/jsEvent#등록방법)
+      1. [inline](https://github.com/annie309409/JavaScript/wiki/jsEvent#inline)
+      2. [inline-property](https://github.com/annie309409/JavaScript/wiki/jsEvent#inline-property)
+      3. [addEventListener](https://github.com/annie309409/JavaScript/wiki/jsEvent#addEventListener)
+3. [이벤트 종류](https://github.com/annie309409/JavaScript/wiki/jsEvent#이벤트-종류)
+   1. [브라우저 관련](https://github.com/annie309409/JavaScript/wiki/jsEvent#브라우저-관련)
+   2. [키보드 관련](https://github.com/annie309409/JavaScript/wiki/jsEvent#키보드-관련)
+   3. [마우스 관련](https://github.com/annie309409/JavaScript/wiki/jsEvent#마우스-관련)
+   4. [input/select관련](https://github.com/annie309409/JavaScript/wiki/jsEvent#input/select관련)
+
+4. [이벤트 버블링 / 이벤트 캡쳐링](https://github.com/annie309409/JavaScript/wiki/jsEvent#이벤트-버블링/-이벤트-캡쳐링)
+   1. [개요](https://github.com/annie309409/JavaScript/wiki/jsEvent#이벤트-버블링/-이벤트-캡쳐링#개요)
+   2. [방지방법](https://github.com/annie309409/JavaScript/wiki/jsEvent#방지방법)
+5. [태그 고유이벤트](https://github.com/annie309409/JavaScript/wiki/jsEvent#태그-고유이벤트)
+   1. [event.preventDefault](https://github.com/annie309409/JavaScript/wiki/jsEvent#event.preventDefault)
+6. [form관련 컨트롤 ](https://github.com/annie309409/JavaScript/wiki/jsEvent#이벤트-버블링)
+</details>
+
+
+<details>
+<summary>자바스크립트 form</summary>
+
+1. [DOM탐색방법](https://github.com/annie309409/JavaScript/wiki/forms#DOM)
+   1. [forms](https://github.com/annie309409/JavaScript/wiki/forms#forms)
+2. [action/method](https://github.com/annie309409/JavaScript/wiki/forms#action/method)
+3. [mime](https://github.com/annie309409/JavaScript/wiki/forms#이벤트-종류)
+   1. [프로그램 설치](https://github.com/annie309409/JavaScript/wiki/forms#프로그램-설치)
+      1. [tomcat 설치](https://github.com/annie309409/JavaScript/wiki/forms#tomcat-설치)
+      2. [tomcat 실행](https://github.com/annie309409/JavaScript/wiki/forms#tomcat-실행)
+      3. [JDK](https://github.com/annie309409/JavaScript/wiki/forms#JDK)
+
+4. [간단한 실습1(button버전)](https://github.com/annie309409/JavaScript/wiki/forms#간단한-실습1(button버전))
+5. [간단한 실습2(submit버전)](https://github.com/annie309409/JavaScript/wiki/forms#간단한-실습2(button버전))
+</details>
+
+
+
+<details>
+<summary>자바스크립트 데이터타입</summary>
+
+1. [JSON](https://github.com/annie309409/JavaScript/wiki/json#JSON)
+   1. [직렬화/역직렬화](https://github.com/annie309409/JavaScript/wiki/json#직렬화/역직렬화)
+2. [CSV](https://github.com/annie309409/JavaScript/wiki/json#CSV)
+3. [XML](https://github.com/annie309409/JavaScript/wiki/json#XML)
+</details>
+
+
+
+<details>
+<summary>자바스크립트 AJAX</summary>
+
+1. [개요](https://github.com/annie309409/JavaScript/wiki/ajax#개요)
+2. [실행순서1(옛날방식)](https://github.com/annie309409/JavaScript/wiki/ajax#실행순서1(옛날방식))
+   1. [XMLHttpRequest](https://github.com/annie309409/JavaScript/wiki/ajax#XMLHttpRequest)
+   2. [open](https://github.com/annie309409/JavaScript/wiki/ajax#open)
+   3. [responseType](https://github.com/annie309409/JavaScript/wiki/ajax#responseType)
+   4. [send](https://github.com/annie309409/JavaScript/wiki/ajax#send)
+   5. [onreadystatechage](https://github.com/annie309409/JavaScript/wiki/ajax#onreadystatechage)
+   6. [response](https://github.com/annie309409/JavaScript/wiki/ajax#response)
+   7. [예시](https://github.com/annie309409/JavaScript/wiki/ajax#예시)
+</details>
+
+
+
+
 ## ⚙ 자바스크립트 알고리즘
 <details>
 <summary> 자연수의 연산</summary>
