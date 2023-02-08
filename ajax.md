@@ -1,8 +1,13 @@
 # JavaScript Ajax
 ## 개요
-* 브라우져에서 웹페이지를 요청하거나 링크를 클릭하면 필연적으로 화면갱신이 발생한다.
+* web2.0으로 인하여 SW에서 서비스로변화되어 빠르고 다채로운 사용자 경험을 요구하게되었다. 
+* web 브라우져에서 웹페이지를 요청하거나 링크를 클릭하면 필연적으로 화면갱신이 발생한다.
 * 화면 갱신은 서버로부터 웹페이지가 반환되면 화면 전체가 갱신된다.
 * 이때, 페이지 일부만 갱신하고도 동일한 효과를 볼수있게 하는 기술이 AJAX이며, 데스크탑 프로그램과 동일한 사용자 경험을  제공받을 수 있다.
+
+![이미지](./images/result0207001.png) <br>
+![이미지](./images/result0207002.png)
+
 
 ## 실행순서1(옛날방식)
 ### XMLHttpRequest
@@ -82,8 +87,9 @@ let req = new XMLHttpRequest();
     let req = new XMLHttpRequest();
     // 4. 콜백함수
     req.onreadystatechange=(e)=>{
+        //응답을 반드시확인하고
         if(req.readyState==4 && req.status==200){
-            let msg = document.querySelector('.msg');
+            //응답성공시 실행코드
         }else{
             console.log('error: '+req.readyState);
             console.log('error: '+req.status);
@@ -97,6 +103,7 @@ let req = new XMLHttpRequest();
 ### response
 * 응답받은 파일의 내용을 들고온다.
 * 이때, responseText는 응답받은 파일의 텍스트 내용을 들고온다.
+* [onreadystatechange](#onreadystatechange)를 통해서 성공적으로 통신이 되었는지 확인한 후 가져와야 한다.
 ```javascript
     // 1.비동기 요청을 위한 ajax 객체생성
     let req = new XMLHttpRequest();
@@ -157,7 +164,6 @@ let req = new XMLHttpRequest();
         let req = new XMLHttpRequest();
         req.open('get','./server/member.json');
         req.responseType='json';
-        // req3.responseType='json';
         req.send();
         req.onreadystatechange=()=>{
             if(req.readyState===4 && req.status===200){
@@ -193,3 +199,112 @@ let req = new XMLHttpRequest();
 
 >결과<br>
 > ![이미지](./images/result0206006.png)
+
+## 실행순서2(promise)
+* 이전의  XMLHttpRequest이 따로 없어도 promise함수 중 fetch함수로 ajax통신을 할 수 있다.
+```javascript
+        fetch(url주소)
+                // 응답정상이면 텍스트로 받음
+                .then(response=>response.text())
+                // text 변수에 값을 넣어서 보냄
+                .then(text=>함수(text,2));
+```
+
+### 실습 (jsp에서 조회한 내용을 바탕으로 주소 가져오기)
+```html
+  <div>
+        <select id="sido">
+            <option value="">선택하세요!</option>
+        </select>
+        <select id="gugun"></select>
+        <select id="dong"></select>
+        <h2>주소출력 위치</h2>
+    </div>
+<script>
+    let url= ['./server/sido.jsp','./server/gugun.jsp','./server/dong.jsp'];
+    let addr=[document.querySelector('#sido'),document.querySelector('#gugun'),document.querySelector('#dong')];
+    let option ='';
+    let txt='';
+    let sido =  '';
+    let gugun = '';
+    let tt = document.querySelector('h2');
+    
+    let optSet=(num,msg)=>{
+        addr[num].innerHTML='';
+        opt = document.createElement('option');
+        txt = document.createTextNode(msg);
+        opt.appendChild(txt);
+        addr[num].appendChild(opt);
+    }
+    let getSido=()=>{
+        //ajax promise인 fetch함수로 변경
+        fetch(url[0])
+            // 응답정상이면
+            .then(response=>response.text())
+            // text에 담아서 보낼것
+            .then(text=>setOpt(text,0));
+
+    }
+
+    let setOpt=(e,num)=>{
+        let tr = e.trim().split(',');
+        let opt = '';
+        let txt = '';
+        // addr[num].innerHTML='';
+        for(let i=0; i<tr.length-1;i++){
+            opt = document.createElement('option');
+            txt = document.createTextNode(tr[i]);
+            opt.appendChild(txt);
+            addr[num].appendChild(opt);
+        }
+    }
+
+    let getGugun=(e)=>{
+        url[1] = `./server/gugun.jsp?sido=${e}`;
+
+        fetch(url[1])
+            // 응답정상이면
+            .then(response=>response.text())
+            // text에 담아서 보낼것
+            .then(text=>setOpt(text,1));
+
+    }
+
+    let getDong=(e1,e2)=>{
+        url[2] = `./server/dong.jsp?sido=${e1}&gugun=${e2}`;
+        fetch(url[2])
+            // 응답정상이면
+            .then(response=>response.text())
+            // text에 담아서 보낼것
+            .then(text=>setOpt(text,2));
+    }
+
+    let getAddr=(e)=>{
+        tt.textContent=`당신이 선택한 주소 : ${sido} ${gugun} ${e}입니다!`
+    }
+
+    optSet(0,'시-도선택');
+    optSet(1,'군-구선택');
+    optSet(2,'동 선택');
+    getSido();
+
+    addr[0].addEventListener('change',(e)=>{
+        sido = e.target.value;
+        optSet(1,'군-구선택');
+        getGugun(sido);
+    });
+
+
+    addr[1].addEventListener('change',(e)=>{
+        gugun =e.target.value;
+        optSet(2,'동 선택');
+        getDong(sido,gugun);
+    });
+
+    addr[2].addEventListener('change',(e)=>{
+        getAddr(e.target.value);
+    });
+
+</script>
+
+```

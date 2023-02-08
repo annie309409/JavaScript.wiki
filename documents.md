@@ -246,6 +246,36 @@
 >결과<br>
 > ![이미지](./images/result136.png)
 
+### 요소추가DOM
+* 기존에 발생했던 dom이 아닌, 요소의 추가로 인하여 발생한 dom은 요소 추가가 발생 한 후 탐색해야 탐색이 되어진다.
+```html
+<ul></ul>
+<script>
+        let ul = document.querySelector('ul');
+        let li ='';
+        let txt='';
+        let p =  document.querySelector('p');
+        let newDoms = [];
+
+
+        for(let i =0; i<=5; i++){
+                li= document.createElement('li');
+                txt=document.createTextNode(i);
+                li.appendChild(txt);
+                ul.appendChild(li);
+                newDoms.push(li);
+        }
+
+        newDoms.forEach(e=>{
+                e.addEventListener('click',(e)=>{
+                        console.log(e.currentTarget);
+                })
+        })
+
+</script>
+```
+>결과<br>
+> ![이미지](./images/result0208004.png)
 
 
 ### 요소재설정 

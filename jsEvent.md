@@ -1,20 +1,4 @@
-# 자바스크립트 이벤트 
-## 목차
-1. [개요](#개요)
-2. [이벤트 핸들러](#이벤트-핸들러)
-   1. 등록방법
-      2. inline
-      3. inline-property
-      4. addEventListener
-3. [이벤트 종류](#이벤트-종류)
-   1. 브라우저 관련
-   2. 키보드 관련
-   3. 마우스 관련
-   4. input/select관련
-     
-4. [이벤트 버블링](#이벤트-버블링)
-5. [form관련 컨트롤 ](#이벤트-버블링)
-
+# 자바스크립트 이벤트
 
 ## 개요
 * 이벤트는 사용자가 웹페이지를 이용하면서 발생시키는 어떤 행위를 의미한다.
@@ -256,6 +240,26 @@
 
 #### change 
 * select, checkbox, radio button의 상태가 바뀌었을때 
+####  event.target.value
+* change에서 발생한 값을 가지고 옴
+```html
+   <select>
+      <option>값1</option>
+      <option>값2</option>
+      <option>값3</option>
+   </select>
+   <p>선택된 값은 여기에</p>
+   <script>
+      let sel = document.querySelector('select');
+      let result  = document.querySelector('p');
+      sel.addEventListener('change',(e)=>{
+        result.textContent =  e.target.value;
+      })
+   </script>
+```
+>결과<br>
+> ![이미지](./images/result0208003.png)
+
 #### submit 
 * submit 버튼을 클릭했을때
 
