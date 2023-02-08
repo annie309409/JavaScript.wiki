@@ -1,4 +1,4 @@
-# 자바스크립트 객체
+# 자바스크립트 객체(DOM/BOM)
 ## BOM
 ### 개요
 * 웹브라우져의 여러 구성요소들을 객체형태로 구현해서
@@ -147,15 +147,47 @@
 >결과<br>
 > ![이미지](./images/result134.png);
 
+### location
+* 현재 브라우저에 표시된 문서의 url을 변경하거나 url에 대한 정보를 얻을 수 있다.
+```javascript
+        let url = location.href;
+        
+        document.write( `url : "${url}"<br>`);
+        document.write(`location.hostname: "${location.hostname}"<br>`);   // 서버명
+        document.write(`location.pathname: "${location.pathname}"<br>`);   // 경로명
+        document.write(`location.search: "${location.search}"<br>`);   // 질의문자열
+```
+>결과 <br>
+> ![이미지](./images/result0208007.png)
 
+### navigator
+* 접속 중인 클라이언트의 다양한 정보를 알아낼 수 있다.
+```javascript
+
+      let appname = navigator.appName;
+      let codename = navigator.appCodeName;
+      let appver = navigator.appVersion;
+      let ua = navigator.userAgent;   // 추천!!
+      let pf = navigator.platform;
+
+      document.write(`appname: "${appname}"<br>`);
+      document.write(`codename: "${codename}"<br>`);
+      document.write(`appver: "${appver}<br>`);
+      document.write(`useragent: "${ua}<br>`);
+      document.write(`platform: "${pf}"<br>`);
+    
+
+```
+>결과 <br>
+> ![이미지](./images/result0208008.png)
 
 
 ## DOM
 ### 선택자
-#### document.Element(s)By...
+#### document.Element(s)By
 * element(단수)의 경우엔 바로 사용가능
 * elements(복수)의 경우엔 유사배열인 html collection으로 넘어옴
-#### document.querySelector(All)..
+#### document.querySelector(All)
 * qeurySelector(단수)의 경우엔 바로 사용가능
 * querySelectorAll(복수)의 경우엔 list collection으로 넘어옴
 
@@ -181,11 +213,6 @@
 >결과<br>
 > ![이미지](./images/result135.png)
 
-### 요소추가
-* 태그이름을 인자로 전달해서 문서상에 새로운 요소를 생성하려면 createElement를 사용
-* 지정한 요소를 특정 요소의 자식 요소로 추가하려면
-        appendChild를 사용
-* 텍스트 노드를 추가하려면 createTextNode를 사용
 ```javascript
     const img2 =  document.querySelector('.creatImg');
     const img2btn =  document.querySelector('.creatImg+button');
@@ -200,11 +227,25 @@
     };
 ```
 
+
+### 요소추가
+### createElement
+* 태그이름을 인자로 전달해서 문서상에 새로운 요소를 생성한다.
+```javascript
+
+```
+### createTextNode
+* 텍스트 노드를 추가한다.
+
+### appendChild
+* 지정한 요소를 특정 요소의 자식 요소로 추가한다.
+
+### 예시
+* table , tr, th, td태그등을 이용하여 이름, 국어, 수학을 목록형태로 출력
 ```html
 <div class="sj"></div>
 <script>
     const sj =  document.querySelector('.sj');
-  // table , tr, th, td태그등을 이용하여 이름, 국어, 수학을 목록형태로 출력
     let sub = ['이름','국어','영어','수학'];
     let sjdata = [
                     ['이름','국어','영어','수학'],
@@ -246,7 +287,7 @@
 >결과<br>
 > ![이미지](./images/result136.png)
 
-### 요소추가DOM
+### 추가된DOM탐색
 * 기존에 발생했던 dom이 아닌, 요소의 추가로 인하여 발생한 dom은 요소 추가가 발생 한 후 탐색해야 탐색이 되어진다.
 ```html
 <ul></ul>
@@ -276,7 +317,6 @@
 ```
 >결과<br>
 > ![이미지](./images/result0208004.png)
-
 
 ### 요소재설정 
 #### innterText
