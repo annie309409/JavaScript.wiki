@@ -104,7 +104,7 @@
 > ![결과이미지](./images/result83.png)
 
 ### setter/getter
-* 객체에 선언된 변수 혹은 하무를 정햐진 함수를 통해서만 접근되게 하는데,
+* 객체에 선언된 변수 혹은 함수를 정해진 함수를 통해서만 접근되게 하는데,
 * write-only : setter, read-only: getter로 나뉜다.
 * 경우에따라 setter혹은 getter만 만들어 쓰기도 함
 
